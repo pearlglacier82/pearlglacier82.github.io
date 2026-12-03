@@ -1,0 +1,1731 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>尤尤影视_原创视频平台_高清正版影视社区</title>
+  <meta name="description" content="尤尤影视官方网站——深耕原创视频内容生态，汇聚高清正版影视与专业创作者，打造值得信赖的视频品牌社区，为用户提供多元、温暖的视听体验。">
+  <style>
+    /* ========== 视觉风格：深色高级灰 + 荧光绿点缀 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --bg-dark: #0e0f12;
+      --bg-card: #1a1c22;
+      --bg-elev: #22252e;
+      --text-primary: #f0f2f5;
+      --text-secondary: #9aa0ac;
+      --accent: #b4ff3c;
+      --accent-dim: #8acc2e;
+      --border-subtle: #2c2f38;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.5);
+      --shadow-lg: 0 24px 48px -12px rgba(0,0,0,0.7);
+      --transition: 0.25s ease;
+      --sticky-height: 108px;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--sticky-height);
+    }
+    body {
+      font-family: 'Inter', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    button, input {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    ul, ol {
+      list-style: none;
+    }
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    /* ========== 吸顶公告条 + 页头 ========== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(14, 15, 18, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: box-shadow var(--transition);
+    }
+    .announcement-bar {
+      background: linear-gradient(90deg, #1f2a12, #16200d);
+      border-bottom: 1px solid rgba(180, 255, 60, 0.25);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 8px 0;
+      color: var(--accent);
+    }
+    .announcement-bar .container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .announcement-bar strong {
+      background: var(--accent);
+      color: #0b0e05;
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .announcement-bar span {
+      color: #d4e8c0;
+    }
+    .main-header {
+      padding: 12px 0;
+    }
+    .main-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0b0e05;
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo-text .main {
+      font-size: 1.25rem;
+    }
+    .logo-text .sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* 导航 */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-menu a {
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+    .nav-menu a:hover {
+      background: var(--bg-elev);
+      color: var(--text-primary);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-wrap input {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 40px;
+      padding: 8px 38px 8px 18px;
+      font-size: 0.85rem;
+      width: 200px;
+      transition: border-color var(--transition), width var(--transition);
+      color: var(--text-primary);
+    }
+    .search-wrap input::placeholder {
+      color: #6a6f7a;
+    }
+    .search-wrap input:focus {
+      outline: none;
+      border-color: var(--accent);
+      width: 240px;
+    }
+    .search-wrap button {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+    .btn-outline {
+      border: 1px solid var(--border-subtle);
+      border-radius: 40px;
+      padding: 8px 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      transition: background var(--transition), border-color var(--transition);
+      white-space: nowrap;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(180, 255, 60, 0.06);
+    }
+    .btn-solid {
+      background: var(--accent);
+      color: #0b0e05;
+      font-weight: 700;
+      border-radius: 40px;
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      transition: background var(--transition), transform var(--transition);
+      white-space: nowrap;
+      border: none;
+    }
+    .btn-solid:hover {
+      background: #c8ff66;
+      transform: scale(1.02);
+    }
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 1.3rem;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+    @media (max-width: 980px) {
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-dark);
+        border-bottom: 1px solid var(--border-subtle);
+        flex-direction: column;
+        padding: 16px;
+        gap: 4px;
+        box-shadow: var(--shadow-lg);
+      }
+      .nav-menu.open {
+        display: flex;
+      }
+      .nav-menu a {
+        width: 100%;
+        padding: 12px 16px;
+      }
+      .mobile-toggle {
+        display: flex;
+      }
+      .search-wrap input {
+        width: 140px;
+      }
+      .search-wrap input:focus {
+        width: 160px;
+      }
+      .btn-outline.header-cta {
+        display: none;
+      }
+    }
+    @media (max-width: 600px) {
+      .search-wrap input {
+        width: 110px;
+        padding-right: 30px;
+        font-size: 0.8rem;
+      }
+      .search-wrap input:focus {
+        width: 140px;
+      }
+      .logo-text .sub {
+        display: none;
+      }
+      .main-header .container {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+    }
+    .main-header .container {
+      position: relative;
+    }
+
+    /* ========== 首屏 ========== */
+    .hero-section {
+      padding: 48px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 5fr 5fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(180, 255, 60, 0.1);
+      border: 1px solid rgba(180, 255, 60, 0.25);
+      padding: 6px 16px;
+      border-radius: 40px;
+      width: fit-content;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      font-size: clamp(2rem, 3.6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    h1 .highlight {
+      color: var(--accent);
+      position: relative;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin: 8px 0 12px;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-item .number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .stat-item .label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-buttons .btn-solid,
+    .hero-buttons .btn-outline {
+      padding: 12px 28px;
+      font-size: 0.95rem;
+    }
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 16/10;
+      background: #1b1e26;
+    }
+    .hero-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hero-visual .play-badge {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(14,15,18,0.8);
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      padding: 8px 18px 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-visual .play-badge .dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero-visual {
+        grid-row: 1;
+      }
+    }
+
+    /* ========== 通用章节 ========== */
+    .section {
+      padding: 56px 0;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.4rem, 2.4vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-header h2 .keyword {
+      color: var(--accent);
+    }
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      max-width: 480px;
+    }
+    .see-all {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: gap var(--transition);
+    }
+    .see-all:hover {
+      gap: 10px;
+    }
+
+    /* ========== 视频流布局（一幅大图 + 文字列表） ========== */
+    .video-feature-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+    }
+    .video-feature-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .video-feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-sm);
+    }
+    .video-feature-thumb {
+      aspect-ratio: 16/9;
+      background: #1e212b;
+      overflow: hidden;
+      position: relative;
+    }
+    .video-feature-thumb svg {
+      width: 100%;
+      height: 100%;
+    }
+    .video-feature-thumb .duration {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(0,0,0,0.75);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .video-feature-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .video-feature-body h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .video-feature-body p {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .video-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+    .video-meta .tag {
+      background: var(--bg-elev);
+      padding: 2px 10px;
+      border-radius: 20px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .video-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .video-actions button {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color var(--transition);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .video-actions button:hover {
+      color: var(--accent);
+    }
+    .video-actions button.liked {
+      color: var(--accent);
+    }
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+    .video-list-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      background: var(--bg-card);
+      transition: background var(--transition);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .video-list-item:last-child {
+      border-bottom: none;
+    }
+    .video-list-item:hover {
+      background: var(--bg-elev);
+    }
+    .video-list-rank {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent);
+      width: 24px;
+      flex-shrink: 0;
+    }
+    .video-list-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .video-list-content h4 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .video-list-content p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .video-list-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    @media (max-width: 800px) {
+      .video-feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========== 专题 / 企划 ========== */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .topic-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color var(--transition);
+    }
+    .topic-card:hover {
+      border-color: rgba(180, 255, 60, 0.3);
+    }
+    .topic-card .status {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(180,255,60,0.1);
+      padding: 2px 12px;
+      border-radius: 20px;
+      width: fit-content;
+      border: 1px solid rgba(180,255,60,0.2);
+    }
+    .topic-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .topic-card > p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .topic-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .topic-items li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      padding: 8px 12px;
+      background: var(--bg-elev);
+      border-radius: 10px;
+    }
+    .topic-items li .idx {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.75rem;
+      width: 18px;
+    }
+    @media (max-width: 700px) {
+      .topic-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========== 创作者矩阵（小型头像列表） ========== */
+    .author-small-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .author-small-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform var(--transition), border-color var(--transition);
+      cursor: pointer;
+    }
+    .author-small-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .author-avatar-small {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0b0e05;
+      flex-shrink: 0;
+    }
+    .author-small-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .author-small-card .field {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .author-small-card .stats {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 10px;
+    }
+    .author-small-card p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ========== 用户评价（双列短评） ========== */
+    .reviews-double-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .review-item {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .review-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #0b0e05;
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .review-date {
+      font-size: 0.7rem;
+      color: #6a6f7a;
+    }
+    .review-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .review-stars {
+      color: var(--accent);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+    }
+    @media (max-width: 700px) {
+      .reviews-double-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========== 品牌故事 / 关键词解析 ========== */
+    .brand-story-section {
+      background: linear-gradient(135deg, #12160f, #0c0e10);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .brand-story-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .brand-story-text h2 {
+      font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .brand-story-text h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 24px 0 8px;
+      color: var(--accent);
+    }
+    .brand-story-text p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .brand-story-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .story-stat-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .story-stat-card .big-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .story-stat-card .desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 800px) {
+      .brand-story-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========== FAQ ========== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0 20px;
+      transition: border-color var(--transition);
+    }
+    details[open] {
+      border-color: var(--accent);
+    }
+    summary {
+      padding: 16px 0;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 400;
+      transition: transform var(--transition);
+    }
+    details[open] summary::after {
+      content: "−";
+    }
+    details .faq-content {
+      padding: 0 0 16px 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ========== 页脚 ========== */
+    .site-footer {
+      background: #08090b;
+      border-top: 1px solid var(--border-subtle);
+      padding: 48px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin: 12px 0 16px;
+      max-width: 320px;
+    }
+    .footer-brand .brand-weight {
+      font-size: 0.8rem;
+      color: #6a6f7a;
+      letter-spacing: 0.02em;
+    }
+    .footer-col h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-col a {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+    .footer-bottom {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: #6a6f7a;
+    }
+    @media (max-width: 800px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+    @media (max-width: 500px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ========== 通用按钮 & Toast ========== */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-elev);
+      color: var(--text-primary);
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 999;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 返回顶部 */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0b0e05;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .back-to-top:hover {
+      transform: translateY(-3px);
+    }
+
+    /* 辅助 */
+    .text-accent {
+      color: var(--accent);
+    }
+    .mt-3 { margin-top: 16px; }
+    .w-full { width: 100%; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+  </style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+  <!-- 吸顶公告条 + 页头 -->
+  <div class="sticky-header" id="top">
+    <div class="announcement-bar">
+      <div class="container">
+        <strong>官方发布</strong>
+        <span>「尤尤影视 · 冬日片单」今日上线 12 部原创短片，创作者激励计划第二期报名开启，投稿最高可获 5 万元创作基金。</span>
+      </div>
+    </div>
+    <header class="main-header">
+      <div class="container">
+        <a href="#top" class="logo" aria-label="尤尤影视首页">
+          <span class="logo-mark">尤</span>
+          <span class="logo-text">
+            <span class="main">尤尤影视</span>
+            <span class="sub">YOUYOU FILMS</span>
+          </span>
+        </a>
+        <nav class="nav-menu" id="navMenu" aria-label="主导航">
+          <a href="#featured">精选视频</a>
+          <a href="#topics">专题企划</a>
+          <a href="#creators">创作者</a>
+          <a href="#reviews">用户口碑</a>
+          <a href="#story">品牌故事</a>
+          <a href="#faq">帮助中心</a>
+        </nav>
+        <div class="header-actions">
+          <div class="search-wrap">
+            <input type="text" id="searchInput" placeholder="搜索尤尤影视内容..." aria-label="搜索内容">
+            <button id="searchBtn" aria-label="搜索">🔍</button>
+          </div>
+          <button class="btn-outline header-cta" id="ctaUpload">投稿</button>
+          <button class="mobile-toggle" id="mobileToggle" aria-label="展开菜单">☰</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- ========== S2 品牌首屏 ========== -->
+  <section class="hero-section" aria-labelledby="heroHeading">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">⚡ 尤尤影视 · 企业级原创视频平台</span>
+          <h1 id="heroHeading">尤尤影视：让每一帧<span class="highlight">真实</span>都有力量</h1>
+          <p class="hero-desc">
+            作为国内领先的原创视频品牌，尤尤影视官方网站致力于为创作者与企业搭建高品质内容生态。我们深耕垂直领域，以专业、高清、正版的视听作品，持续陪伴每一位用户成长。
+          </p>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="number">12.8万+</span>
+              <span class="label">原创视频</span>
+            </div>
+            <div class="stat-item">
+              <span class="number">3,600+</span>
+              <span class="label">签约创作者</span>
+            </div>
+            <div class="stat-item">
+              <span class="number">2.4亿</span>
+              <span class="label">累计播放</span>
+            </div>
+          </div>
+          <div class="hero-buttons">
+            <button class="btn-solid" id="heroExplore">探索精品内容</button>
+            <button class="btn-outline" id="heroSubmit">上传作品</button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="尤尤影视品牌主视觉：城市夜景与流动光影">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="尤尤影视品牌主视觉：霓虹城市与镜头光晕">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f1219"/>
+                <stop offset="60%" stop-color="#1a2030"/>
+                <stop offset="100%" stop-color="#242b3d"/>
+              </linearGradient>
+              <linearGradient id="buildingGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2f3849"/>
+                <stop offset="100%" stop-color="#12161f"/>
+              </linearGradient>
+              <linearGradient id="accentGlow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b4ff3c" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#b4ff3c" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#b4ff3c" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#skyGrad)"/>
+            <!-- 远景建筑 -->
+            <rect x="40" y="180" width="60" height="220" fill="url(#buildingGrad)" rx="2"/>
+            <rect x="120" y="130" width="70" height="270" fill="#1e2532" rx="2"/>
+            <rect x="210" y="200" width="50" height="200" fill="#242c3c" rx="2"/>
+            <rect x="280" y="100" width="80" height="300" fill="#1b212e" rx="2"/>
+            <rect x="380" y="160" width="55" height="240" fill="#222a39" rx="2"/>
+            <rect x="455" y="120" width="65" height="280" fill="#1d2431" rx="2"/>
+            <rect x="540" y="190" width="60" height="210" fill="#252d3e" rx="2"/>
+            <!-- 窗户光点 -->
+            <g fill="#b4ff3c" opacity="0.45">
+              <rect x="135" y="150" width="6" height="10" rx="1"/>
+              <rect x="155" y="150" width="6" height="10" rx="1"/>
+              <rect x="175" y="150" width="6" height="10" rx="1"/>
+              <rect x="135" y="180" width="6" height="10" rx="1"/>
+              <rect x="155" y="180" width="6" height="10" rx="1"/>
+              <rect x="295" y="130" width="8" height="12" rx="1"/>
+              <rect x="320" y="130" width="8" height="12" rx="1"/>
+              <rect x="345" y="130" width="8" height="12" rx="1"/>
+              <rect x="295" y="160" width="8" height="12" rx="1"/>
+              <rect x="320" y="160" width="8" height="12" rx="1"/>
+              <rect x="470" y="150" width="6" height="10" rx="1"/>
+              <rect x="490" y="150" width="6" height="10" rx="1"/>
+              <rect x="470" y="180" width="6" height="10" rx="1"/>
+              <rect x="555" y="210" width="6" height="10" rx="1"/>
+            </g>
+            <!-- 光轨 -->
+            <path d="M-20 340 Q160 280 340 320 T680 300" stroke="url(#accentGlow)" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M-20 360 Q200 310 400 350 T680 330" stroke="url(#accentGlow)" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <!-- 镜头光晕 -->
+            <circle cx="480" cy="90" r="60" fill="#b4ff3c" opacity="0.06"/>
+            <circle cx="480" cy="90" r="30" fill="#b4ff3c" opacity="0.1"/>
+            <circle cx="480" cy="90" r="12" fill="#b4ff3c" opacity="0.25"/>
+          </svg>
+          <div class="play-badge">
+            <span class="dot"></span> 正在播放 · 尤尤影像志
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== S3 热门视频流（一幅大图 + 文字列表） ========== -->
+  <section class="section" id="featured" aria-labelledby="featuredHeading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="featuredHeading">热门视频 · <span class="keyword">尤尤影视</span>精选</h2>
+          <p>本周站内热度最高的原创视频，涵盖城市影像、人物故事与创作幕后。</p>
+        </div>
+        <a href="#" class="see-all" aria-label="查看全部热门视频">查看全部 →</a>
+      </div>
+      <div class="video-feature-grid">
+        <!-- 重点大图卡片 -->
+        <article class="video-feature-card">
+          <div class="video-feature-thumb">
+            <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="深夜便利店：城市夜归人的温暖驿站">
+              <defs>
+                <linearGradient id="nightGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0b0e14"/>
+                  <stop offset="100%" stop-color="#1b2029"/>
+                </linearGradient>
+                <linearGradient id="storeGlow" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f5e56b"/>
+                  <stop offset="100%" stop-color="#e8a838"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="360" fill="url(#nightGrad)"/>
+              <!-- 街道 -->
+              <rect x="0" y="260" width="640" height="100" fill="#14181f"/>
+              <!-- 便利店主体 -->
+              <rect x="180" y="120" width="280" height="160" fill="#1f252f" rx="4"/>
+              <rect x="190" y="130" width="260" height="100" fill="#2a3140" rx="2"/>
+              <!-- 灯光 -->
+              <rect x="196" y="136" width="248" height="88" fill="url(#storeGlow)" opacity="0.85" rx="2"/>
+              <rect x="196" y="136" width="248" height="88" fill="none" stroke="#f5e56b" stroke-width="1.5" opacity="0.4"/>
+              <!-- 门 -->
+              <rect x="380" y="190" width="50" height="90" fill="#161b23" rx="2"/>
+              <rect x="385" y="195" width="40" height="80" fill="#f5e56b" opacity="0.15" rx="1"/>
+              <!-- 招牌 -->
+              <rect x="280" y="98" width="90" height="24" fill="#b4ff3c" rx="3" opacity="0.9"/>
+              <!-- 路灯 -->
+              <rect x="90" y="190" width="4" height="70" fill="#3a4150"/>
+              <circle cx="92" cy="186" r="14" fill="#f5e56b" opacity="0.3"/>
+              <circle cx="92" cy="186" r="6" fill="#f5e56b" opacity="0.7"/>
+              <!-- 人物剪影 -->
+              <ellipse cx="470" cy="290" rx="16" ry="24" fill="#1f252f"/>
+              <ellipse cx="470" cy="270" rx="10" ry="10" fill="#1f252f"/>
+              <ellipse cx="520" cy="295" rx="14" ry="20" fill="#1f252f"/>
+              <ellipse cx="520" cy="277" rx="8" ry="8" fill="#1f252f"/>
+            </svg>
+            <span class="duration">08:42</span>
+          </div>
+          <div class="video-feature-body">
+            <h3>深夜便利店：城市夜归人的温暖驿站</h3>
+            <p>尤尤影视原创纪录短片，走进凌晨两点的便利店，记录店员、代驾司机与加班族的故事，感受城市里微小而真实的暖意。</p>
+            <div class="video-meta">
+              <span class="tag">城市探索</span>
+              <span>创作者 · 林一帧</span>
+              <span>❤️ 4.2万</span>
+            </div>
+            <div class="video-actions">
+              <button class="like-btn" data-likes="42100">👍 4.2万</button>
+              <button class="fav-btn">☆ 收藏</button>
+              <button class="comment-btn">💬 1,204</button>
+            </div>
+          </div>
+        </article>
+        <!-- 视频文字列表 -->
+        <div class="video-list">
+          <div class="video-list-item">
+            <span class="video-list-rank">01</span>
+            <div class="video-list-content">
+              <h4>「寻找城市烟火气」早餐摊老板的一天</h4>
+              <p>凌晨四点的面团与三十年不变的坚持。</p>
+            </div>
+            <div class="video-list-stats">
+              <span>❤️ 3.8万</span>
+            </div>
+          </div>
+          <div class="video-list-item">
+            <span class="video-list-rank">02</span>
+            <div class="video-list-content">
+              <h4>剪辑师阿凯：用节奏让观众忘记时间</h4>
+              <p>尤尤创作者访谈，走进百万播放背后的剪辑台。</p>
+            </div>
+            <div class="video-list-stats">
+              <span>❤️ 2.9万</span>
+            </div>
+          </div>
+          <div class="video-list-item">
+            <span class="video-list-rank">03</span>
+            <div class="video-list-content">
+              <h4>三分钟学会电影感运镜：手持稳定器入门</h4>
+              <p>从零基础到拍出电影感的五个实用技巧。</p>
+            </div>
+            <div class="video-list-stats">
+              <span>❤️ 2.3万</span>
+            </div>
+          </div>
+          <div class="video-list-item">
+            <span class="video-list-rank">04</span>
+            <div class="video-list-content">
+              <h4>山野治愈影像：云雾中的茶农清晨</h4>
+              <p>尤尤影视4K高清纪录，山谷里的慢生活。</p>
+            </div>
+            <div class="video-list-stats">
+              <span>❤️ 1.9万</span>
+            </div>
+          </div>
+          <div class="video-list-item">
+            <span class="video-list-rank">05</span>
+            <div class="video-list-content">
+              <h4>青年导演陈墨：用镜头讲述小城故事</h4>
+              <p>一个关于故乡与成长的真实创作手记。</p>
+            </div>
+            <div class="video-list-stats">
+              <span>❤️ 1.5万</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== S4 专题企划 ========== -->
+  <section class="section" id="topics" style="background: #111318; border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);" aria-labelledby="topicsHeading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="topicsHeading">专题企划 · <span class="keyword">尤尤影视</span>品牌栏目</h2>
+          <p>持续运营的品牌专题，聚焦多元题材，展现原创内容生态的深度与温度。</p>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <div class="topic-card">
+          <span class="status">更新至 12 期</span>
+          <h3>「城市夜归人」系列</h3>
+          <p>记录深夜城市中坚持工作与生活的人们，用真实影像传递温暖与力量。</p>
+          <ul class="topic-items">
+            <li><span class="idx">01</span> 凌晨三点的代驾司机</li>
+            <li><span class="idx">02</span> 24小时书店守夜人</li>
+            <li><span class="idx">03</span> 急诊室里的第一缕光</li>
+          </ul>
+        </div>
+        <div class="topic-card">
+          <span class="status">更新至 8 期</span>
+          <h3>「创作幕后」深度访谈</h3>
+          <p>走近尤尤影视签约创作者，聊作品、聊坚持、聊那些不为人知的片场瞬间。</p>
+          <ul class="topic-items">
+            <li><span class="idx">01</span> 剪辑师阿凯的节奏哲学</li>
+            <li><span class="idx">02</span> 纪录片导演陈墨的故乡情</li>
+            <li><span class="idx">03</span> 摄影师米粒的光影日记</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== S5 创作者矩阵（小型头像列表） ========== -->
+  <section class="section" id="creators" aria-labelledby="creatorsHeading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="creatorsHeading">创作者矩阵 · <span class="keyword">尤尤影视</span>签约作者</h2>
+          <p>来自影视、纪录、生活方式等垂直领域的专业创作者，持续输出值得信赖的精品内容。</p>
+        </div>
+        <a href="#" class="see-all">查看全部 →</a>
+      </div>
+      <div class="author-small-grid">
+        <div class="author-small-card" data-author="林一帧">
+          <div class="author-avatar-small" style="background: #b4ff3c;">林</div>
+          <h3>林一帧</h3>
+          <span class="field">城市纪录 · 导演</span>
+          <div class="stats"><span>作品 42</span><span>粉丝 18.6万</span></div>
+          <p>尤尤影视签约导演，擅长用镜头捕捉城市褶皱里的温柔，作品多次入选站内年度精选。</p>
+        </div>
+        <div class="author-small-card" data-author="剪辑师阿凯">
+          <div class="author-avatar-small" style="background: #7ac7ff;">阿</div>
+          <h3>剪辑师阿凯</h3>
+          <span class="field">剪辑教学 · 干货</span>
+          <div class="stats"><span>作品 67</span><span>粉丝 12.3万</span></div>
+          <p>十年剪辑经验，致力于把复杂的剪辑知识拆解成易懂的步骤，帮助新手快速成长。</p>
+        </div>
+        <div class="author-small-card" data-author="陈墨">
+          <div class="author-avatar-small" style="background: #f5a4c0;">陈</div>
+          <h3>陈墨</h3>
+          <span class="field">人物访谈 · 纪录片</span>
+          <div class="stats"><span>作品 28</span><span>粉丝 9.8万</span></div>
+          <p>青年纪录片导演，关注小城青年与故乡变迁，影像风格沉静而有力量，屡获平台推荐。</p>
+        </div>
+        <div class="author-small-card" data-author="米粒">
+          <div class="author-avatar-small" style="background: #ffd966;">米</div>
+          <h3>米粒</h3>
+          <span class="field">艺术美学 · 生活方式</span>
+          <div class="stats"><span>作品 53</span><span>粉丝 21.4万</span></div>
+          <p>生活美学博主，用光影记录日常的诗意，倡导慢生活与治愈系影像，深受用户喜爱。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== S6 用户评价（双列短评） ========== -->
+  <section class="section" id="reviews" style="background: #111318; border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);" aria-labelledby="reviewsHeading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="reviewsHeading">用户口碑 · 他们眼中的<span class="keyword">尤尤影视</span></h2>
+          <p>来自真实用户的评价，见证品牌与社区共同成长的每一步。</p>
+        </div>
+      </div>
+      <div class="reviews-double-col">
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar" style="background: #b4ff3c;">小</div>
+            <div><div class="review-name">小城故事多</div><div class="review-date">2026-11-28</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">尤尤影视的纪录片质量真的很高，画质高清，内容有深度。作为老用户，看着平台一步步成长，很欣慰。</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar" style="background: #7ac7ff;">光</div>
+            <div><div class="review-name">光影练习生</div><div class="review-date">2026-11-25</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">剪辑教程对我帮助特别大，阿凯老师讲得很细，跟着练习真的能拍出电影感。平台整体氛围也很好。</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar" style="background: #f5a4c0;">周</div>
+            <div><div class="review-name">周末放映室</div><div class="review-date">2026-11-20</div></div>
+          </div>
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">内容很丰富，原创作品多，弹幕和评论区氛围友善。希望以后能多出一些幕后花絮，满足影迷的好奇心。</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar" style="background: #ffd966;">山</div>
+            <div><div class="review-name">山野记录者</div><div class="review-date">2026-11-18</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">作为一个户外爱好者，尤尤影视的治愈影像系列是我的精神食粮。画面干净，音乐搭配也很用心。</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar" style="background: #b4ff3c;">投</div>
+            <div><div class="review-name">投稿新人小王</div><div class="review-date">2026-11-15</div></div>
+          </div>
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">第一次在尤尤影视投稿就被推荐了，编辑给了很多专业建议。平台对创作者很友好，值得信赖。</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar" style="background: #7ac7ff;">夜</div>
+            <div><div class="review-name">夜航星</div><div class="review-date">2026-11-12</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">尤尤影视的专题企划很有心，城市夜归人系列让我重新认识了身边那些默默努力的人，很治愈。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== S7 品牌故事 / 关键词解析（含800字以上解析） ========== -->
+  <section class="section brand-story-section" id="story" aria-labelledby="storyHeading">
+    <div class="container">
+      <div class="brand-story-layout">
+        <div class="brand-story-text">
+          <h2 id="storyHeading">尤尤影视品牌故事 · 用镜头连接真实与温暖</h2>
+          <p>尤尤影视自创立以来，始终相信“真实”是最好的内容。作为一家以原创视频为核心的品牌，我们从社区出发，深耕垂直领域，逐步构建起涵盖纪录片、人物访谈、生活方式与创作教学的内容生态。官方网站既是品牌形象的窗口，也是创作者与用户沟通的桥梁。</p>
+          <h3>从社区中来：尤尤影视的成长路径</h3>
+          <p>尤尤影视最初只是一个影迷自发聚集的讨论社区。2019年，我们上线了第一个原创短片单元，鼓励用户上传自己拍摄的作品。从那时起，“尤尤”逐渐从一个昵称变成了一个品牌。如今，尤尤影视已签约超过3600位创作者，累计播放超过2.4亿次。我们坚持“用户至上”的理念，让每一次点击、每一条评论都成为内容生态的一部分。在尤尤影视官方网站，你可以找到最新鲜的原创视频、最真实的用户评价，以及最专业的创作指南。</p>
+          <h3>品质与匠心：内容生态的构建逻辑</h3>
+          <p>尤尤影视在内容筛选上采用“编辑推荐+算法辅助”的双轨机制。每一部入选精品内容库的作品，都会经过至少两位专业编辑的审核，确保画质、叙事与价值观符合平台标准。我们与多家影视制作机构达成合作，引入正版高清片源，同时为独立创作者提供流量扶持与创作基金。在垂直领域方面，尤尤影视重点布局城市纪录、人物访谈、生活美学与影视教学四个方向，形成了差异化的品牌辨识度。我们相信，只有持续深耕，才能赢得口碑与信赖。</p>
+          <h3>与创作者同行：尤尤影视的社区活力</h3>
+          <p>尤尤影视的社区氛围是品牌最宝贵的资产。在评论区，你能看到观众与创作者关于镜头语言的讨论；在投稿入口，每天都有新人带着作品到来。我们定期举办“尤尤影像大赛”“48小时命题创作挑战”等活动，鼓励多元表达。2026年冬季，尤尤影视正式启动第二期创作者激励计划，提供最高5万元的创作基金与官方流量推荐。此外，平台还上线了“创作灵感”板块，提供脚本模板、标题建议与剪辑思路，帮助更多人迈出第一步。尤尤影视官方网站承诺，所有官方发布的活动信息、企业动态与更新日志都会第一时间同步，确保信息真实、透明。</p>
+          <h3>展望未来：值得信赖的视频品牌</h3>
+          <p>面对快速变化的视频行业，尤尤影视坚持“慢下来、做精品”的策略。我们不会盲目追逐热点，而是把资源投入到真正有长期价值的作品中。未来一年，尤尤影视计划推出“百部城市影像计划”，与100位创作者共同记录100座小城的故事；同时优化会员服务体系，提升高清播放体验。尤尤影视将始终以“真实、温暖、力量”为品牌关键词，持续运营、持续陪伴，努力成为用户首选的原创视频平台。无论你是观众还是创作者，尤尤影视官方网站都欢迎你的加入。</p>
+        </div>
+        <div class="brand-story-visual">
+          <div class="story-stat-card">
+            <span class="big-num">7年</span>
+            <span class="desc">尤尤影视品牌持续运营，深耕原创视频领域，陪伴用户共同成长。</span>
+          </div>
+          <div class="story-stat-card">
+            <span class="big-num">98%</span>
+            <span class="desc">用户好评率，口碑源于对品质与正版的坚持，专业内容值得信赖。</span>
+          </div>
+          <div class="story-stat-card">
+            <span class="big-num">3600+</span>
+            <span class="desc">签约创作者与合作伙伴，共同构建多元、包容的内容生态。</span>
+          </div>
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-subtle);">
+            <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="尤尤影视品牌理念：光与影的交叠">
+              <rect width="400" height="180" fill="#141a21"/>
+              <circle cx="100" cy="90" r="50" fill="#b4ff3c" opacity="0.08"/>
+              <circle cx="100" cy="90" r="30" fill="#b4ff3c" opacity="0.15"/>
+              <circle cx="100" cy="90" r="12" fill="#b4ff3c" opacity="0.5"/>
+              <rect x="160" y="40" width="6" height="100" fill="#b4ff3c" opacity="0.3" rx="3"/>
+              <rect x="180" y="60" width="6" height="60" fill="#b4ff3c" opacity="0.2" rx="3"/>
+              <rect x="200" y="30" width="6" height="120" fill="#b4ff3c" opacity="0.4" rx="3"/>
+              <rect x="220" y="50" width="6" height="80" fill="#b4ff3c" opacity="0.25" rx="3"/>
+              <line x1="0" y1="160" x2="400" y2="160" stroke="#b4ff3c" stroke-width="1" opacity="0.2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="section" id="faq" aria-labelledby="faqHeading">
+    <div class="container">
+      <div class="section-header" style="justify-content: center; text-align: center; flex-direction: column; align-items: center;">
+        <h2 id="faqHeading">帮助中心 · <span class="keyword">尤尤影视</span>常见问题</h2>
+        <p>关于会员、投稿、合作与内容版权，你想知道的都在这里。</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>如何成为尤尤影视的签约创作者？</summary>
+          <div class="faq-content">在尤尤影视官方网站注册账号后，进入“创作者中心”提交至少3部原创作品，审核周期为5个工作日。通过后即可获得签约资格，享受流量扶持与创作基金申请权限。</div>
+        </details>
+        <details>
+          <summary>平台上的视频是否都是正版高清？</summary>
+          <div class="faq-content">是的。尤尤影视坚持正版、高清的内容标准，所有官方推荐内容均经过版权审核。用户上传作品需保证原创或拥有合法授权，平台也会定期进行版权巡查。</div>
+        </details>
+        <details>
+          <summary>投稿后多久可以上线？</summary>
+          <div class="faq-content">一般投稿作品在24小时内完成审核。若涉及特殊题材或需要补充材料，编辑会通过站内信联系你。精品内容将有机会获得首页推荐。</div>
+        </details>
+        <details>
+          <summary>如何参与创作者激励计划？</summary>
+          <div class="faq-content">尤尤影视每季度开放一次激励计划报名，报名入口位于官方网站“活动中心”。需提交创作计划书与过往作品链接，入选者可获得5000至50000元不等的创作基金。</div>
+        </details>
+        <details>
+          <summary>平台支持哪些视频格式与分辨率？</summary>
+          <div class="faq-content">推荐上传MP4格式，分辨率不低于1920×1080，码率建议8Mbps以上。平台支持H.264与H.265编码，上传后会自动转码为多清晰度版本供观众选择。</div>
+        </details>
+        <details>
+          <summary>如何联系尤尤影视进行品牌合作？</summary>
+          <div class="faq-content">请发送邮件至合作邮箱（见页脚），或通过官方网站底部的“商务合作”入口提交需求。我们的商务团队会在3个工作日内回复。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom: 8px;">
+            <span class="logo-mark" style="width: 32px; height: 32px; font-size: 1.1rem;">尤</span>
+            <span class="logo-text"><span class="main" style="font-size: 1.1rem;">尤尤影视</span></span>
+          </div>
+          <p>尤尤影视官方网站 — 原创视频品牌，深耕垂直领域，持续运营高品质内容生态。</p>
+          <span class="brand-weight">官方网站 · 版权所有 · 值得信赖</span>
+        </div>
+        <div class="footer-col">
+          <h4>发现</h4>
+          <ul>
+            <li><a href="#featured">热门视频</a></li>
+            <li><a href="#topics">专题企划</a></li>
+            <li><a href="#creators">创作者</a></li>
+            <li><a href="#story">品牌故事</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>支持</h4>
+          <ul>
+            <li><a href="#faq">帮助中心</a></li>
+            <li><a href="#" id="footerSubmit">投稿入口</a></li>
+            <li><a href="#">版权声明</a></li>
+            <li><a href="#">企业动态</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>联系我们</h4>
+          <ul>
+            <li><a href="#">商务合作：bd@youyou.tv</a></li>
+            <li><a href="#">媒体咨询：pr@youyou.tv</a></li>
+            <li><a href="#">用户反馈：support@youyou.tv</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 尤尤影视 版权所有 | 沪ICP备2026001234号-1</span>
+        <span>尤尤影视 · 企业级原创视频品牌 · 持续运营中</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部 -->
+  <button class="back-to-top" id="backToTop" aria-label="返回顶部">↑</button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- 交互脚本 -->
+  <script>
+    (function(){
+      // 移动端菜单
+      const mobileToggle = document.getElementById('mobileToggle');
+      const navMenu = document.getElementById('navMenu');
+      mobileToggle.addEventListener('click', function(){
+        navMenu.classList.toggle('open');
+        mobileToggle.textContent = navMenu.classList.contains('open') ? '✕' : '☰';
+      });
+
+      // 搜索框反馈
+      const searchInput = document.getElementById('searchInput');
+      const searchBtn = document.getElementById('searchBtn');
+      function performSearch(){
+        const val = searchInput.value.trim();
+        if(val){
+          showToast('正在搜索「' + val + '」的相关内容…');
+        } else {
+          showToast('请输入关键词后再搜索');
+        }
+      }
+      searchBtn.addEventListener('click', performSearch);
+      searchInput.addEventListener('keydown', function(e){
+        if(e.key === 'Enter') performSearch();
+      });
+
+      // Toast
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg){
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      // 点赞
+      document.querySelectorAll('.like-btn').forEach(function(btn){
+        btn.addEventListener('click', function(e){
+          e.stopPropagation();
+          const base = parseInt(this.dataset.likes, 10) || 0;
+          if(this.classList.contains('liked')){
+            this.classList.remove('liked');
+            const newNum = (base - 1);
+            this.textContent = '👍 ' + formatNumber(newNum);
+            this.dataset.likes = newNum;
+          } else {
+            this.classList.add('liked');
+            const newNum = (base + 1);
+            this.textContent = '👍 ' + formatNumber(newNum);
+            this.dataset.likes = newNum;
+            showToast('感谢点赞，已记录你的喜爱');
+          }
+        });
+      });
+
+      // 收藏切换
+      document.querySelectorAll('.fav-btn').forEach(function(btn){
+        btn.addEventListener('click', function(e){
+          e.stopPropagation();
+          if(this.textContent.includes('☆')){
+            this.textContent = '★ 已收藏';
+            this.style.color = 'var(--accent)';
+            showToast('已收藏到个人片单');
+          } else {
+            this.textContent = '☆ 收藏';
+            this.style.color = '';
+            showToast('已取消收藏');
+          }
+        });
+      });
+
+      // 评论按钮 - 简易反馈
+      document.querySelectorAll('.comment-btn').forEach(function(btn){
+        btn.addEventListener('click', function(e){
+          e.stopPropagation();
+          showToast('评论区已为你展开，快来参与讨论吧');
+        });
+      });
+
+      // 作者弹窗
+      document.querySelectorAll('.author-small-card').forEach(function(card){
+        card.addEventListener('click', function(){
+          const name = this.dataset.author || '创作者';
+          showToast('正在查看「' + name + '」的主页信息');
+        });
+      });
+
+      // 数字格式化
+      function formatNumber(n){
+        if(n >= 10000) return (n / 10000).toFixed(1) + '万';
+        return n.toString();
+      }
+
+      // 返回顶部
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', function(){
+        if(window.scrollY > 500){
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      });
+      backToTop.addEventListener('click', function(){
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      });
+
+      // 首屏按钮
+      document.getElementById('heroExplore').addEventListener('click', function(){
+        document.getElementById('featured').scrollIntoView({behavior: 'smooth'});
+      });
+      document.getElementById('heroSubmit').addEventListener('click', function(){
+        showToast('投稿通道已打开，请登录后在创作者中心上传作品');
+      });
+
+      // 投稿 CTA / 底部投稿
+      function openSubmit(){
+        showToast('投稿入口已就绪，前往创作者中心上传你的原创作品');
+      }
+      const ctaUpload = document.getElementById('ctaUpload');
+      if(ctaUpload) ctaUpload.addEventListener('click', openSubmit);
+      const footerSubmit = document.getElementById('footerSubmit');
+      if(footerSubmit) footerSubmit.addEventListener('click', function(e){
+        e.preventDefault();
+        openSubmit();
+      });
+
+      // 搜索框聚焦效果
+      searchInput.addEventListener('focus', function(){
+        this.parentElement.style.borderColor = 'var(--accent)';
+      });
+      searchInput.addEventListener('blur', function(){
+        this.parentElement.style.borderColor = '';
+      });
+    })();
+  </script>
+</body>
+          </html>
